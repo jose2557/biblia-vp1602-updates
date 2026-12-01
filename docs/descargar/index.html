@@ -35,33 +35,37 @@
     <p class="sub">Revisión 2024 · Lectura sin conexión, himnario y memorización</p>
     <div class="ver" id="ver">Cargando versión…</div>
 
-    <a class="btn principal" id="apk" href="../apk/BibliaVP1602-latest.apk">
-      ⬇️ Descargar para Android
+    <a class="btn principal" href="https://play.google.com/store/apps/details?id=com.valerapurificada.biblia">
+      ▶️ Instalar o actualizar en Google Play
     </a>
     <a class="btn secundario" href="../">
       🌐 Abrir en el navegador (iPhone y PC)
     </a>
 
     <div class="nota">
-      <b>Android:</b> al abrir el archivo descargado, si te avisa que no se
-      permiten instalaciones de esta fuente, toca <b>Ajustes</b> y activa el
-      permiso solo para tu navegador. Es porque la app no está en la Play Store.
+      <b>¿Ya tienes la app?</b> No la desinstales: actualízala desde Google
+      Play y conservas tus datos.
       <br><br>
       <b>iPhone:</b> usa la opción del navegador y luego <b>Compartir →
       Añadir a pantalla de inicio</b> para tenerla como una app.
     </div>
-    <div class="pie">Este enlace siempre te lleva a la última versión.</div>
+
+    <div class="nota">
+      <b>Solo para Android 5 o 6, o teléfonos sin Google Play:</b>
+      <a href="../apk/BibliaVP1602-latest.apk">descargar el archivo APK</a>.
+      Si el teléfono avisa que no permite instalar de esta fuente, toca
+      <b>Ajustes</b> y activa el permiso solo para tu navegador.
+    </div>
+    <div class="pie">Aplicación gratuita y sin publicidad.</div>
   </div>
 
 <script>
-// Se lee el manifiesto de versiones para mostrar cuál es la actual y
-// apuntar el botón al archivo exacto. Si algo falla, el enlace fijo
-// "-latest.apk" sigue funcionando igual.
+// Solo para mostrar el número de la versión actual. El botón de Google Play
+// y el enlace al APK son fijos.
 fetch('../version.json?t=' + Date.now())
   .then(function (r) { return r.json(); })
   .then(function (j) {
     document.getElementById('ver').textContent = 'Versión ' + j.version;
-    if (j.url) document.getElementById('apk').href = j.url;
   })
   .catch(function () {
     document.getElementById('ver').textContent = 'Última versión disponible';
